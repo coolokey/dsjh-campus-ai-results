@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大溪國中 AI 實作成果｜線上影片播放</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Microsoft JhengHei","PingFang TC",sans-serif;background:#0F172A;color:#F8FAFC;min-height:100vh;padding:24px 16px 48px}
+    .wrap{max-width:1060px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+    .back{color:#5EEAD4;text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border:1.5px solid #14B8A6;border-radius:999px}
+    .back:hover{background:#134E4A}
+    .badge{background:#0F766E;color:#CCFBF1;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+    h1{font-size:28px;line-height:1.3;margin-bottom:8px;color:#FFFFFF}
+    .desc{font-size:16px;color:#CBD5E1;margin-bottom:18px;line-height:1.6}
+    .player-card{background:#020617;border:2px solid #334155;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+    video{width:100%;max-height:70vh;display:block;background:#000}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;background:#1E293B;border-top:1px solid #334155}
+    .btn{display:inline-flex;align-items:center;gap:6px;background:#0F766E;color:#fff;text-decoration:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:14px}
+    .btn:hover{background:#0D9488}
+    .btn-alt{background:#334155;color:#E2E8F0}
+    .btn-alt:hover{background:#475569}
+    .grid-title{font-size:17px;font-weight:700;color:#94A3B8;margin:28px 0 12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+    .item{display:block;padding:12px 14px;background:#1E293B;border:1.5px solid #334155;border-radius:12px;color:#E2E8F0;text-decoration:none;font-size:14px;font-weight:700;transition:.15s}
+    .item:hover{border-color:#14B8A6;background:#0F292E}
+    .item.active{border-color:#2DD4BF;background:#115E59;color:#FFFFFF}
+    .item small{display:block;font-weight:400;color:#94A3B8;margin-top:4px;font-size:12px}
+    .item.active small{color:#CCFBF1}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="./index.html">← 回到六個校園網站成果總覽頁</a>
+      <span class="badge" id="vBadge">桃園市立大溪國中｜游貿仁老師</span>
+    </div>
+    <h1 id="vTitle">載入影片中...</h1>
+    <p class="desc" id="vDesc"></p>
+
+    <div class="player-card">
+      <video id="vPlayer" controls playsinline preload="metadata"></video>
+      <div class="actions">
+        <span id="vFile" style="font-size:13px;color:#94A3B8"></span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a id="vSiteLink" class="btn btn-alt" href="./index.html" target="_blank" rel="noopener">🌐 前往對應網站</a>
+          <a id="vDownload" class="btn" href="#" download>⬇ 下載原始 MP4 影片</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-title">🎬 快速切換觀看其他成果影片（共 8 支）</div>
+    <div class="grid" id="vList"></div>
+  </div>
+
+  <script>
+    const VIDEOS = {
+      "00": {
+        tag: "(2) 功能示範錄影｜六站總覽",
+        title: "00｜六個校園網站 2 分 54 秒總覽示範短片",
+        desc: "一次快速瀏覽大溪國中 2 款課堂互動小遊戲與 4 個校園工具系統的實作亮點與跨校分享理念。",
+        src: "videos/00-overview-2m54s.mp4",
+        dl: "00_六個校園網站_2分54秒總覽示範短片.mp4",
+        site: "https://coolokey.github.io/dsjh-campus-ai-hub/"
+      },
+      "01": {
+        tag: "(2) 功能示範錄影｜網站 01／06",
+        title: "01｜質因數防衛戰 — 功能示範錄影",
+        desc: "展示 25 個質數複習、MediaPipe 鏡頭體感手勢判定質數／合數與 Firebase 雲端即時排行榜。",
+        src: "videos/01-prime-factor-demo.mp4",
+        dl: "01_質因數防衛戰_功能示範錄影.mp4",
+        site: "https://coolokey.github.io/prime-factor-defense/prime-factor-defense-20260816-221725.html"
+      },
+      "02": {
+        tag: "(2) 功能示範錄影｜網站 02／06",
+        title: "02｜DDP 知識對決 — 功能示範錄影",
+        desc: "展示玩家 VS 電腦、本機雙人對決、各科 CSV 換題庫與 80 週年校慶許願催生的 6 碼跨網連線對戰。",
+        src: "videos/02-ddp-battle-demo.mp4",
+        dl: "02_DDP知識對決_功能示範錄影.mp4",
+        site: "https://ddp-online-battle-worker.cloudflare-supabase-connection-test.workers.dev/"
+      },
+      "03": {
+        tag: "(2) 功能示範錄影｜網站 03／06",
+        title: "03｜校園智慧行事曆 Agent — 功能示範錄影",
+        desc: "展示 Ctrl+V 貼上 LINE 通知截圖由 Gemini AI 自動填表、場地＋人員雙軌防撞期與白話問 AI 找空檔。",
+        src: "videos/03-calendar-agent-demo.mp4",
+        dl: "03_校園智慧行事曆_功能示範錄影.mp4",
+        site: "https://coolokey.github.io/dsjh-ai-calendar/"
+      },
+      "04": {
+        tag: "(2) 功能示範錄影｜網站 04／06",
+        title: "04｜學習能量軌跡 AI 助教 — 功能示範錄影",
+        desc: "展示自主學習探究筆記與藝術畫作兩站合一收件、AI 五維評量成長折線、58mm 胸章 A4 刀模與成果冊匯出。",
+        src: "videos/04-learning-energy-demo.mp4",
+        dl: "04_學習能量軌跡AI助教_功能示範錄影.mp4",
+        site: "https://coolokey.github.io/learning-energy-tracker/"
+      },
+      "05": {
+        tag: "(2) 功能示範錄影｜網站 05／06",
+        title: "05｜歷屆段考成績查詢系統 — 功能示範錄影",
+        desc: "展示嚴守教育部序位區間呈現、11 區間統計與五標彩條折線、普通／體育班分流防呆與一人一頁 A4 成績單批次列印。",
+        src: "videos/05-exam-score-demo.mp4",
+        dl: "05_歷屆段考成績查詢系統_功能示範錄影.mp4",
+        site: "https://coolokey.github.io/dsjh-score/"
+      },
+      "06": {
+        tag: "(2) 功能示範錄影｜網站 06／06",
+        title: "06｜AI 智慧社團選社系統 — 功能示範錄影",
+        desc: "展示分年級防呆、底部吸底固定送出列、點名單健康紅字提醒、導師 1 秒複製未選名單與共用成績名冊。",
+        src: "videos/06-club-selector-demo.mp4",
+        dl: "06_AI智慧社團選社系統_功能示範錄影.mp4",
+        site: "https://coolokey.github.io/dsjh-ai-club-selector/"
+      },
+      "install": {
+        tag: "(4) 跨校安裝教學錄影",
+        title: "跨校安裝教學錄影（5 大章節完整中文語音字幕版）",
+        desc: "涵蓋三種門檻總覽、課堂遊戲免安裝與 CSV 換題庫、Google 試算表 3 步驟、AI Skill scaffold.ps1 實機指令示範與 1+1 唯讀共用名冊。",
+        src: "videos/07-cross-school-install-guide.mp4",
+        dl: "大溪國中_六個校園網站_跨校安裝教學錄影.mp4",
+        site: "https://coolokey.github.io/dsjh-campus-ai-hub/"
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const key = VIDEOS[params.get("v")] ? params.get("v") : "00";
+    const cur = VIDEOS[key];
+
+    document.title = cur.title + "｜大溪國中成果專頁";
+    document.getElementById("vBadge").textContent = cur.tag;
+    document.getElementById("vTitle").textContent = cur.title;
+    document.getElementById("vDesc").textContent = cur.desc;
+    document.getElementById("vFile").textContent = "檔案：" + cur.dl;
+
+    const player = document.getElementById("vPlayer");
+    player.src = cur.src;
+
+    const dl = document.getElementById("vDownload");
+    dl.href = cur.src;
+    dl.setAttribute("download", cur.dl);
+
+    const sl = document.getElementById("vSiteLink");
+    sl.href = cur.site;
+
+    const list = document.getElementById("vList");
+    Object.entries(VIDEOS).forEach(([k, v]) => {
+      const a = document.createElement("a");
+      a.className = "item" + (k === key ? " active" : "");
+      a.href = "?v=" + k;
+      a.innerHTML = v.title + "<small>" + v.tag + "</small>";
+      list.appendChild(a);
+    });
+  </script>
+</body>
+</html>

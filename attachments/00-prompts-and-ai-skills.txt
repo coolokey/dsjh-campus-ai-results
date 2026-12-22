@@ -1,0 +1,103 @@
+================================================================================
+桃園市立大溪國民中學｜游貿仁 老師
+【成果附件】六個校園網站：核心設計 Prompt、AI Skill 觸發指令與跨校安裝指令集
+================================================================================
+
+一、 六個校園網站與開源／AI Skill 連結總表
+--------------------------------------------------------------------------------
+1. 質因數防衛戰｜數界視覺升級版（大勇國小瓦特老師研習啟發）
+   - 網站網址：https://coolokey.github.io/prime-factor-defense/prime-factor-defense-20260816-221725.html
+   - GitHub 原始碼：https://github.com/coolokey/prime-factor-defense
+
+2. DDP 知識對決（東興國中鍾元杰老師夢N啟發 × 80週年校慶擺攤新增跨網連線對戰）
+   - 網路對戰版（6碼開房）：https://ddp-online-battle-worker.cloudflare-supabase-connection-test.workers.dev/
+   - 單機／同機版：https://coolokey.github.io/dd2p-quiz-web/
+   - GitHub 原始碼：https://github.com/coolokey/dd2p-quiz-web
+
+3. 校園智慧行事曆 Agent
+   - 網站網址：https://coolokey.github.io/dsjh-ai-calendar/
+   - AI Skill 範本：https://github.com/coolokey/ai-school-calendar-skill
+
+4. 學習能量軌跡 AI 助教（自主學習探究筆記 × 58mm 實體胸章兩站合一）
+   - 網站網址：https://coolokey.github.io/learning-energy-tracker/
+   - AI Skill 範本：https://github.com/coolokey/ai-learning-energy-tracker-skill
+
+5. 歷屆段考成績查詢與學習診斷系統（遵守教育部區間排名規範）
+   - 網站網址：https://coolokey.github.io/dsjh-score/
+   - AI Skill 範本：https://github.com/coolokey/school-exam-score-system-skill
+
+6. AI 智慧社團選社系統（支援唯讀共用段考成績系統師生名冊）
+   - 網站網址：https://coolokey.github.io/dsjh-ai-club-selector/
+   - AI Skill 範本：https://github.com/coolokey/ai-club-selector-skill
+
+================================================================================
+二、 各網站核心設計 Prompt（供各校老師參考與延伸客製）
+================================================================================
+
+【網站 1｜質因數防衛戰 Prompt】
+請幫我設計一款單一 HTML 檔可執行的「質因數防衛戰」數學體感闖關遊戲：
+1. 使用 MediaPipe Hands 透過筆電鏡頭辨識學生左右手手勢進行質數判定與合數分解。
+2. 加入科幻數界視覺特效、連擊計分與階級稱號（見習級～數界守護者）。
+3. 整合 Google Firebase (Cloud Firestore) 雲端資料庫，實作即時同步的「數界排行榜」，讓過關學生可登錄班級座號暱稱與成績互相激勵。
+
+【網站 2｜DDP 知識對決 Prompt】
+請幫我製作一款支援各科題庫匯入的「DDP 知識對決」雙人問答對戰網頁：
+1. 支援三種模式：01 玩家 VS 電腦、02 本機雙人對戰、03 網路雙人對戰（6 碼開房跨網連線）。
+2. 提供標準 Excel / CSV 題庫匯入功能，讓國英數社自各科老師貼上段考複習題即可全班開戰。
+3. 網路對戰版採用 Cloudflare Workers 搭配 Supabase 即時狀態同步，免帳號登入、輸入 6 碼房號即可跨裝置對決。
+
+【網站 3｜校園智慧行事曆 Agent Prompt】
+請使用 Google Apps Script + Google Sheets + Gemini 2.5 Flash 建立「校園智慧行事曆」：
+1. 支援在表單中按 Ctrl+V 直接貼上 LINE 開會通知截圖或公文文字，由 AI 自動解析標題、日期（自動換算民國年）、第 1~8 節次、地點與參與人員。
+2. 實作「場地 ＋ 參與人員」雙軌衝堂雷達：即使借用不同場地，若同時找同一批導師開會也須紅框提醒，並支援自然語言詢問空檔一鍵帶入。
+3. 試算表內建「一鍵初始化工作表」自訂選單，所有修改皆留存異動紀錄。
+
+【網站 4｜學習能量軌跡 AI 助教 Prompt】
+請建立整合「自主學習五科探究筆記」與「藝術畫作 58mm 實體胸章」的雙軌 AI 助教網站：
+1. 學生免記帳密，手機拍照即可上傳筆記或畫作，由 Gemini 多模態進行五維度素養評量與訂正建議，並繪製個人進步折線圖。
+2. 達標或經老師後台「手動勾選發胸章鼓勵」的作品，自動生成 58mm 實體胸章安全裁切線與 A4 六宮格 1:1 印刷單。
+3. 網站首頁直接內建 1~6 章圖解《教師使用手冊》，方便各校老師看圖上手，期末並支援一鍵匯出成果冊。
+
+【網站 5｜歷屆段考成績查詢與學習診斷系統 Prompt】
+請使用 Google Apps Script + Google Sheets 七分頁資料庫建立「國中歷屆段考成績查詢系統」：
+1. 嚴格遵守教育部規定，所有班排與年排一律以「序位區間（如 1~5 名、1~20 名）」呈現，並搭配五標彩條與歷屆折線圖。
+2. 支援雙軌校排（普通班與體育班分流）、學習中心免測科目空白不誤計 0 分、去標籤化「各科 11 分數區間統計圖」與凍結姓名欄。
+3. 支援導師一鍵批次列印「一人一頁 A4 個人成績通知單（含家長簽名回條撕線）」，並加強資安（多輪加鹽雜湊密碼、5 次錯誤鎖定、導師首次登入強制改密）。
+
+【網站 6｜AI 智慧社團選社系統 Prompt】
+請建立「AI 智慧社團選社系統」（Google Apps Script + Google Sheets + Gemini 2.5 Flash）：
+1. 支援「唯讀連動段考成績系統試算表（ScoreSpreadsheetId）」，全校師生直接沿用查成績同一組帳密，免重複建置名冊。
+2. 實作分年級開放限制、同班人數上限防呆、社團列表吸底「確認送出列」，以及導師班級追蹤專區（1 秒複製未選社名單貼到 LINE 群組）。
+3. 訓育組後台支援志願分發預覽，匯出社團點名單時自動將氣喘、心臟病等健康提醒標示為紅字警示。
+
+================================================================================
+三、 跨校快速安裝指令（AI Skill 自動替換校名腳本範例）
+================================================================================
+
+【步驟 A：在 AI 編輯器中載入任一 Skill 後，直接輸入以下自然語言 Prompt】
+「請幫我套用 school-exam-score-system 範本，為『桃園市立示範國民中學（簡稱：示範國中，校徽二字：示範）』建立 115 學年度歷屆段考成績查詢系統，並綁定我的試算表 ID 與 GAS 網址。」
+
+【步驟 B：或直接執行各 Skill 內附的 PowerShell 一鍵替換腳本 (scaffold.ps1)】
+
+1. 歷屆段考成績查詢系統：
+powershell -ExecutionPolicy Bypass -File "scripts/scaffold.ps1" `
+  -TargetDir "D:\school-score" `
+  -SchoolFullName "桃園市立示範國民中學" `
+  -SchoolShortName "示範國中" `
+  -EmblemText "示範" `
+  -AcademicYear 115 `
+  -SpreadsheetId "<貴校成績試算表ID>" `
+  -GasWebappUrl "https://script.google.com/macros/s/<DEPLOYMENT_ID>/exec"
+
+2. AI 智慧社團選社系統（★ 1+1 省力連裝法：填入 ScoreSpreadsheetId 直接共用名冊）：
+powershell -ExecutionPolicy Bypass -File "scripts/scaffold.ps1" `
+  -TargetDir "D:\school-club" `
+  -SchoolFullName "桃園市立示範國民中學" `
+  -SchoolShortName "示範國中" `
+  -SpreadsheetId "<貴校社團主試算表ID>" `
+  -ScoreSpreadsheetId "<貴校成績試算表ID>" `
+  -GasWebappUrl "https://script.google.com/macros/s/<DEPLOYMENT_ID>/exec"
+
+3. 安裝後一鍵安全與邏輯驗證指令：
+node --test tests/backend.test.cjs tests/frontend.test.cjs
+================================================================================

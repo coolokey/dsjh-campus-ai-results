@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>桃園市立大溪國中 AI 實作成果報告｜六個校園網站與跨校安裝分享</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Microsoft JhengHei","PingFang TC",sans-serif;background:#F5F7FA;color:#1E293B;line-height:1.6}
+    header{background:linear-gradient(135deg,#0F766E,#0F172A);color:#fff;padding:42px 20px 36px;text-align:center}
+    header .chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    header .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 14px;border-radius:999px;font-size:13px;font-weight:700}
+    header h1{font-size:32px;margin-bottom:8px}
+    header p{color:#CCFBF1;font-size:16px;max-width:780px;margin:0 auto 20px}
+    .hero-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .hbtn{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+    .hbtn-main{background:#F59E0B;color:#0F172A}
+    .hbtn-main:hover{background:#FBBF24}
+    .hbtn-sub{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+    .hbtn-sub:hover{background:rgba(255,255,255,.25)}
+    main{max-width:1160px;margin:28px auto 64px;padding:0 18px}
+    section{background:#fff;border:1.5px solid #E2E8F0;border-radius:20px;padding:26px 24px;margin-bottom:24px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+    h2{font-size:22px;color:#0F766E;border-left:5px solid #14B8A6;padding-left:12px;margin-bottom:16px}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:16px}
+    .card{border:1.5px solid #CBD5E1;border-radius:16px;padding:16px;background:#F8FAFC}
+    .card h3{font-size:17px;color:#0F172A;margin-bottom:8px}
+    .card p{font-size:14px;color:#475569;margin-bottom:10px}
+    .thumbs{display:flex;gap:10px;justify-content:center;margin:10px 0}
+    .thumbs a{display:block;width:48%}
+    .thumbs img{width:100%;aspect-ratio:1/1;border-radius:10px;border:2px solid #1E293B;display:block}
+    .btn-sm{display:inline-block;padding:7px 13px;border-radius:9px;background:#0F766E;color:#fff;text-decoration:none;font-weight:700;font-size:13px;margin:3px 4px 3px 0}
+    .btn-sm:hover{background:#0D9488}
+    .btn-out{background:#fff;color:#0F766E;border:1.5px solid #0F766E}
+    .btn-out:hover{background:#F0FDFA}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th{background:#0F172A;color:#fff;text-align:left;padding:11px 12px}
+    td{padding:10px 12px;border-bottom:1px solid #E2E8F0;vertical-align:middle}
+    tr:nth-child(even) td{background:#F8FAFC}
+    a.lnk{color:#0F766E;font-weight:700;word-break:break-all}
+    footer{text-align:center;color:#64748B;font-size:13px;padding:16px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="chips">
+      <span class="chip">桃園市立大溪國中</span>
+      <span class="chip">游貿仁 老師</span>
+    </div>
+    <h1>大溪國中 AI 實作成果專頁</h1>
+    <p>六個校園網站 × 4 大開源 AI Skill｜依序完整收錄 (1)～(6) 成果簡報、12 張 400×400 代表圖、8 支線上示範與安裝影片、網站連結與 Prompt／程式碼附件</p>
+    <div class="hero-btns">
+      <a class="hbtn hbtn-main" href="slides/dsjh-campus-ai-results-16x9-editable.pptx" download="大溪國中_六個校園網站_成果簡報_16比9_全原生可編輯版.pptx">📊 下載 16:9 可編輯成果簡報 (.pptx)</a>
+      <a class="hbtn hbtn-sub" href="slides/dsjh-campus-ai-results-16x9-editable.pdf" target="_blank" rel="noopener">📄 線上檢視成果簡報 (.pdf)</a>
+      <a class="hbtn hbtn-sub" href="watch.html?v=00">🎬 觀看 2分54秒六站總覽影片</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="sec1">
+      <h2>(1) 功能簡介與各網站 2 張 400×400 作品代表圖（共 12 張 PNG）</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>01｜質因數防衛戰（數界視覺升級版）</h3>
+          <p>大勇國小瓦特老師研習啟發：MediaPipe 鏡頭體感手勢判定質數／合數 ＋ Firebase 即時雲端排行榜，支援單檔離線。</p>
+          <div class="thumbs">
+            <a href="images/01-a.png" target="_blank"><img src="images/01-a.png" alt="質因數防衛戰 代表圖1"></a>
+            <a href="images/01-b.png" target="_blank"><img src="images/01-b.png" alt="質因數防衛戰 代表圖2"></a>
+          </div>
+          <a class="btn-sm" href="watch.html?v=01">🎬 功能示範錄影</a>
+          <a class="btn-sm btn-out" href="https://coolokey.github.io/prime-factor-defense/prime-factor-defense-20260816-221725.html" target="_blank" rel="noopener">🌐 開啟網站</a>
+        </div>
+        <div class="card">
+          <h3>02｜DDP 知識對決（跨網連線對戰版）</h3>
+          <p>東興國中鍾元杰老師夢N啟發 × 80 週年校慶擺攤許願催生：支援 VS 電腦、本機雙人、6 碼跨網連線對戰與 CSV 換題庫。</p>
+          <div class="thumbs">
+            <a href="images/02-a.png" target="_blank"><img src="images/02-a.png" alt="DDP 知識對決 代表圖1"></a>
+            <a href="images/02-b.png" target="_blank"><img src="images/02-b.png" alt="DDP 知識對決 代表圖2"></a>
+          </div>
+          <a class="btn-sm" href="watch.html?v=02">🎬 功能示範錄影</a>
+          <a class="btn-sm btn-out" href="https://ddp-online-battle-worker.cloudflare-supabase-connection-test.workers.dev/" target="_blank" rel="noopener">🌐 開啟網站</a>
+        </div>
+        <div class="card">
+          <h3>03｜校園智慧行事曆 Agent</h3>
+          <p>Ctrl+V 貼上 LINE／公文通知截圖由 Gemini AI 自動填表換算民國年與節次，並提供場地＋人員雙軌防撞期雷達。</p>
+          <div class="thumbs">
+            <a href="images/03-a.png" target="_blank"><img src="images/03-a.png" alt="校園智慧行事曆 代表圖1"></a>
+            <a href="images/03-b.png" target="_blank"><img src="images/03-b.png" alt="校園智慧行事曆 代表圖2"></a>
+          </div>
+          <a class="btn-sm" href="watch.html?v=03">🎬 功能示範錄影</a>
+          <a class="btn-sm btn-out" href="https://coolokey.github.io/dsjh-ai-calendar/" target="_blank" rel="noopener">🌐 開啟網站</a>
+        </div>
+        <div class="card">
+          <h3>04｜學習能量軌跡 AI 助教（兩站合一）</h3>
+          <p>整合自主學習筆記與藝術創作評量，學生免記帳密隨拍即交，內建 AI 五維評量折線、58mm 實體胸章 A4 刀模與成果冊。</p>
+          <div class="thumbs">
+            <a href="images/04-a.png" target="_blank"><img src="images/04-a.png" alt="學習能量軌跡 代表圖1"></a>
+            <a href="images/04-b.png" target="_blank"><img src="images/04-b.png" alt="學習能量軌跡 代表圖2"></a>
+          </div>
+          <a class="btn-sm" href="watch.html?v=04">🎬 功能示範錄影</a>
+          <a class="btn-sm btn-out" href="https://coolokey.github.io/learning-energy-tracker/" target="_blank" rel="noopener">🌐 開啟網站</a>
+        </div>
+        <div class="card">
+          <h3>05｜歷屆段考成績查詢與學習診斷系統</h3>
+          <p>嚴守教育部序位區間呈現規定，支援 11 區間統計、五標彩條折線、普通／體育班分流免測防呆與一人一頁 A4 通知單列印。</p>
+          <div class="thumbs">
+            <a href="images/05-a.png" target="_blank"><img src="images/05-a.png" alt="歷屆段考成績 代表圖1"></a>
+            <a href="images/05-b.png" target="_blank"><img src="images/05-b.png" alt="歷屆段考成績 代表圖2"></a>
+          </div>
+          <a class="btn-sm" href="watch.html?v=05">🎬 功能示範錄影</a>
+          <a class="btn-sm btn-out" href="https://coolokey.github.io/dsjh-score/" target="_blank" rel="noopener">🌐 開啟網站</a>
+        </div>
+        <div class="card">
+          <h3>06｜AI 智慧社團選社系統</h3>
+          <p>唯讀共用成績系統師生名冊免重工，具分年級防呆、底部吸底送出列、點名單健康紅字提醒與導師 1 秒複製未選名單。</p>
+          <div class="thumbs">
+            <a href="images/06-a.png" target="_blank"><img src="images/06-a.png" alt="AI 社團選社 代表圖1"></a>
+            <a href="images/06-b.png" target="_blank"><img src="images/06-b.png" alt="AI 社團選社 代表圖2"></a>
+          </div>
+          <a class="btn-sm" href="watch.html?v=06">🎬 功能示範錄影</a>
+          <a class="btn-sm btn-out" href="https://coolokey.github.io/dsjh-ai-club-selector/" target="_blank" rel="noopener">🌐 開啟網站</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec2">
+      <h2>(2) 功能示範錄影 ＆ (4) 跨校安裝教學錄影（全數支援線上即點即播）</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🎬 (2) 功能示範錄影（共 7 支）</h3>
+          <p>點擊下方按鈕立即在瀏覽器線上播放，亦可於播片頁下載原始 MP4。</p>
+          <a class="btn-sm" href="watch.html?v=00">▶ 00｜六站 2分54秒總覽短片</a>
+          <a class="btn-sm btn-out" href="watch.html?v=01">▶ 01｜質因數防衛戰</a>
+          <a class="btn-sm btn-out" href="watch.html?v=02">▶ 02｜DDP 知識對決</a>
+          <a class="btn-sm btn-out" href="watch.html?v=03">▶ 03｜校園智慧行事曆</a>
+          <a class="btn-sm btn-out" href="watch.html?v=04">▶ 04｜學習能量軌跡 AI 助教</a>
+          <a class="btn-sm btn-out" href="watch.html?v=05">▶ 05｜歷屆段考成績查詢系統</a>
+          <a class="btn-sm btn-out" href="watch.html?v=06">▶ 06｜AI 智慧社團選社系統</a>
+        </div>
+        <div class="card">
+          <h3>🛠️ (3) 安裝說明 ＆ (4) 跨校安裝教學錄影</h3>
+          <p>依各校習慣提供「免安裝即玩」、「Google 試算表 3 步驟」與「4 大 AI Skill 一鍵腳本（scaffold.ps1）＋ 1+1 共用名冊」，全程零預算、資料各校自主保管。</p>
+          <a class="btn-sm" href="watch.html?v=install">▶ 觀看 (4) 跨校安裝教學錄影（語音字幕版）</a>
+          <a class="btn-sm btn-out" href="slides/dsjh-campus-ai-results-16x9-editable.pdf" target="_blank" rel="noopener">📖 查看第 16～18 頁安裝圖解</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec5">
+      <h2>(5) 網站／系統與開源 AI Skill 連結總表</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>網站／系統名稱</th><th>正式網站體驗連結</th><th>GitHub 原始碼／AI Skill</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>★</td><td><b>六站總覽入口 ＆ 線上分享簡報</b></td><td><a class="lnk" href="https://coolokey.github.io/dsjh-campus-ai-hub/" target="_blank" rel="noopener">dsjh-campus-ai-hub</a></td><td><a class="lnk" href="https://coolokey.github.io/dsjh-campus-ai-hub/pitch2.html" target="_blank" rel="noopener">pitch2.html 線上簡報</a></td></tr>
+          <tr><td>1</td><td>質因數防衛戰｜數界視覺升級版</td><td><a class="lnk" href="https://coolokey.github.io/prime-factor-defense/prime-factor-defense-20260816-221725.html" target="_blank" rel="noopener">立即體驗</a></td><td><a class="lnk" href="https://github.com/coolokey/prime-factor-defense" target="_blank" rel="noopener">prime-factor-defense</a></td></tr>
+          <tr><td>2</td><td>DDP 知識對決（跨網對戰版）</td><td><a class="lnk" href="https://ddp-online-battle-worker.cloudflare-supabase-connection-test.workers.dev/" target="_blank" rel="noopener">立即體驗</a></td><td><a class="lnk" href="https://github.com/coolokey/dd2p-quiz-web" target="_blank" rel="noopener">dd2p-quiz-web</a></td></tr>
+          <tr><td>3</td><td>校園智慧行事曆 Agent</td><td><a class="lnk" href="https://coolokey.github.io/dsjh-ai-calendar/" target="_blank" rel="noopener">立即體驗</a></td><td><a class="lnk" href="https://github.com/coolokey/ai-school-calendar-skill" target="_blank" rel="noopener">ai-school-calendar-skill</a></td></tr>
+          <tr><td>4</td><td>學習能量軌跡 AI 助教（兩站合一）</td><td><a class="lnk" href="https://coolokey.github.io/learning-energy-tracker/" target="_blank" rel="noopener">立即體驗</a></td><td><a class="lnk" href="https://github.com/coolokey/ai-learning-energy-tracker-skill" target="_blank" rel="noopener">ai-learning-energy-tracker-skill</a></td></tr>
+          <tr><td>5</td><td>歷屆段考成績查詢與學習診斷系統</td><td><a class="lnk" href="https://coolokey.github.io/dsjh-score/" target="_blank" rel="noopener">立即體驗</a></td><td><a class="lnk" href="https://github.com/coolokey/school-exam-score-system-skill" target="_blank" rel="noopener">school-exam-score-system-skill</a></td></tr>
+          <tr><td>6</td><td>AI 智慧社團選社系統</td><td><a class="lnk" href="https://coolokey.github.io/dsjh-ai-club-selector/" target="_blank" rel="noopener">立即體驗</a></td><td><a class="lnk" href="https://github.com/coolokey/ai-club-selector-skill" target="_blank" rel="noopener">ai-club-selector-skill</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="sec6">
+      <h2>(6) Prompt（.txt）與程式碼（.html）附件下載與線上檢視</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>附件名稱</th><th>說明</th><th>檢視／下載</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TXT</td><td><b>00_六個校園網站_核心設計Prompt與AI_Skill安裝指令集.txt</b></td><td>六站完整核心設計 Prompt ＋ 4 大 AI Skill 觸發指令與 scaffold.ps1 範例</td><td><a class="btn-sm" href="attachments/00-prompts-and-ai-skills.txt" target="_blank">線上檢視 .txt</a><a class="btn-sm btn-out" href="attachments/00-prompts-and-ai-skills.txt" download="00_六個校園網站_核心設計Prompt與AI_Skill安裝指令集.txt">下載</a></td></tr>
+          <tr><td>01</td><td>01_質因數防衛戰_單檔離線版.html</td><td>雙擊即可離線遊玩</td><td><a class="btn-sm btn-out" href="https://github.com/coolokey/dsjh-campus-ai-results/blob/main/attachments/01-prime-factor-offline.html" target="_blank">檢視程式碼</a><a class="btn-sm" href="attachments/01-prime-factor-offline.html" download="01_質因數防衛戰_單檔離線版.html">下載 .html</a></td></tr>
+          <tr><td>02</td><td>02_DDP知識對決_前端程式碼.html</td><td>對戰入口前端程式</td><td><a class="btn-sm btn-out" href="https://github.com/coolokey/dsjh-campus-ai-results/blob/main/attachments/02-ddp-battle-frontend.html" target="_blank">檢視程式碼</a><a class="btn-sm" href="attachments/02-ddp-battle-frontend.html" download="02_DDP知識對決_前端程式碼.html">下載 .html</a></td></tr>
+          <tr><td>03</td><td>03_校園智慧行事曆_前端程式碼.html</td><td>行事曆完整前端檔</td><td><a class="btn-sm btn-out" href="https://github.com/coolokey/dsjh-campus-ai-results/blob/main/attachments/03-calendar-agent-frontend.html" target="_blank">檢視程式碼</a><a class="btn-sm" href="attachments/03-calendar-agent-frontend.html" download="03_校園智慧行事曆_前端程式碼.html">下載 .html</a></td></tr>
+          <tr><td>04</td><td>04_學習能量軌跡AI助教_前端程式碼.html</td><td>雙軌評量＋胸章前端</td><td><a class="btn-sm btn-out" href="https://github.com/coolokey/dsjh-campus-ai-results/blob/main/attachments/04-learning-energy-frontend.html" target="_blank">檢視程式碼</a><a class="btn-sm" href="attachments/04-learning-energy-frontend.html" download="04_學習能量軌跡AI助教_前端程式碼.html">下載 .html</a></td></tr>
+          <tr><td>05</td><td>05_歷屆段考成績查詢系統_單檔內聯版.html</td><td>查分系統前端範本</td><td><a class="btn-sm btn-out" href="https://github.com/coolokey/dsjh-campus-ai-results/blob/main/attachments/05-exam-score-frontend.html" target="_blank">檢視程式碼</a><a class="btn-sm" href="attachments/05-exam-score-frontend.html" download="05_歷屆段考成績查詢系統_單檔內聯版.html">下載 .html</a></td></tr>
+          <tr><td>06</td><td>06_AI智慧社團選社系統_前端程式碼.html</td><td>選社系統完整前端檔</td><td><a class="btn-sm btn-out" href="https://github.com/coolokey/dsjh-campus-ai-results/blob/main/attachments/06-club-selector-frontend.html" target="_blank">檢視程式碼</a><a class="btn-sm" href="attachments/06-club-selector-frontend.html" download="06_AI智慧社團選社系統_前端程式碼.html">下載 .html</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>桃園市立大溪國中｜游貿仁老師｜GitHub 開源共學與跨校分享</footer>
+</body>
+</html>
